@@ -1,0 +1,24 @@
+# Support Bot Evals
+
+A small customer-support chatbot for a fictional shop ("Lumen Home Store"),
+plus an automated evaluation suite that tests it for correctness,
+hallucinations, adversarial attacks, consistency, and regressions.
+
+The chatbot is the subject. The evaluation suite is the deliverable.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # then paste your API key into .env
+```
+
+## Run the tests
+
+```bash
+pytest
+```
+
+More documentation will be added as the project grows (see PLAN.md).

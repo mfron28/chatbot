@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Test run output (baseline.json will be explicitly allowed in Step 7)
+results/*
+!results/.gitkeep
+
+# macOS
+.DS_Store
