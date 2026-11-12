@@ -6,13 +6,15 @@ hallucinations, adversarial attacks, consistency, and regressions.
 
 The chatbot is the subject. The evaluation suite is the deliverable.
 
+Stack: Python, pytest, Google Gemini API (free tier).
+
 ## Setup
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # then paste your API key into .env
+cp .env.example .env   # then paste your Gemini API key into .env
 ```
 
 ## Run the tests
