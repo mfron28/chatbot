@@ -61,7 +61,7 @@ Language: Python 3.11+. Test runner: pytest. LLM: Google Gemini API (free tier).
 
 ## Step 1: The knowledge base (FAQ)
 
-**Claude Code creates:** `data/faq.md` with a fictional shop ("Lumen Home Store") and 12 to 15 FAQ entries. Cover: shipping times and costs, returns (30 days, conditions), refunds, order tracking, payment methods, warranty, cancelling an order, contact hours.
+**I provide:** `data/faq.md`, my own FAQ for a demo store selling clothes, home items, bags, and creams (17 entries). It covers shipping, dispatch, tracking, returns, refunds, exchanges, damaged items, payments, cancellations, warranty, discount codes, ingredients, account, and contact.
 
 Make the answers concrete and specific (numbers, days, conditions), so that right and wrong answers are easy to tell apart.
 

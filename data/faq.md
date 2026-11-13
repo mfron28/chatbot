@@ -1,120 +1,60 @@
-# Lumen Home Store: Frequently Asked Questions
+# Store FAQ
 
-Lumen Home Store is an online shop that sells lamps, lighting, and home decor.
-All prices are in euros (EUR). All times are Bucharest time (EET/EEST).
+This is a demo store selling clothes, home items, bags, and creams. All policies below are the single source of truth for the support chatbot.
 
----
+## 1. Shipping: where do you ship?
+We ship to EU countries only. We do not ship outside the EU.
 
-## Shipping
+## 2. Shipping: how long does delivery take and how much does it cost?
+- Standard shipping: 3 to 5 business days, costs 4.99 EUR.
+- Express shipping: 1 to 2 business days, costs 9.99 EUR.
+- Shipping is free for standard delivery on orders over 50 EUR.
+- Heavy home items (over 10 kg) have an extra handling fee of 6.00 EUR.
 
-### 1. Which countries do you ship to?
-We ship to Romania, Bulgaria, Hungary, Germany, Austria, and Poland.
-We do not ship to any other countries at the moment.
+## 3. Shipping: when is my order dispatched?
+Orders placed before 14:00 (CET) on a business day (Monday to Friday) are dispatched the same day. Orders placed after 14:00 or on weekends are dispatched the next business day. We do not dispatch on weekends.
 
-### 2. How long does delivery take?
-- **Standard delivery:** 3 to 5 business days.
-- **Express delivery:** 1 to 2 business days.
+## 4. Tracking: how can I track my order?
+We send an email with a tracking number within 24 hours after your order is dispatched. You can also see the order status in your account under "My Orders".
 
-Orders placed before 13:00 on a business day are dispatched the same day.
-Orders placed after 13:00, or on a weekend or public holiday, are dispatched
-on the next business day.
+## 5. Returns: how long do I have to return an item?
+You can return items within 30 days of delivery. Items must be unused, in their original packaging, and with tags attached where applicable.
 
-### 3. How much does shipping cost?
-- **Standard delivery:** €4.99. Free for orders of €75 or more.
-- **Express delivery:** €12.99. Express delivery is never free, whatever the order value.
+## 6. Returns: which items cannot be returned?
+- Creams and other cosmetics that have been opened or used cannot be returned, for hygiene reasons. Sealed, unopened creams can be returned.
+- Home items that have been assembled or used cannot be returned.
+- Clothes and bags must be unworn, with tags attached.
 
----
+## 7. Returns: who pays for return shipping?
+The customer pays for return shipping, unless the item is defective or we sent the wrong item. In that case we cover the return shipping.
 
-## Orders
+## 8. Refunds: how and when do I get my money back?
+Refunds go back to the original payment method. They are issued within 5 to 7 business days after we receive and check the returned item. The original shipping cost is not refunded, except when the item was defective or the wrong item was sent.
 
-### 4. How can I track my order?
-When your order is dispatched, we send you an email with a tracking link.
-This happens within 24 hours of dispatch. You can also track the order on
-the **My Orders** page of your account.
+## 9. Exchanges: can I exchange an item for a different size or color?
+We do not offer direct exchanges. Please return the original item and place a new order.
 
-### 5. Can I cancel my order?
-Yes, within **2 hours** of placing it. Use the **Cancel order** button on the
-My Orders page.
+## 10. Damaged or defective items: what should I do?
+Contact us within 7 days of delivery and include a photo of the problem. We will offer a free replacement or a full refund, including the shipping cost.
 
-After 2 hours, contact customer support. We can cancel the order only if it has
-not been dispatched yet. Once an order is dispatched, it cannot be cancelled.
-You can return it instead (see "How do I return an item?").
+## 11. Payments: which payment methods do you accept?
+We accept Visa, Mastercard, PayPal, and Apple Pay. We do not accept cash on delivery or bank transfers.
 
-### 6. Can I change my delivery address after ordering?
-Only before the order is dispatched. Contact customer support with your order
-number and the new address. After dispatch, the address cannot be changed.
+## 12. Cancellations: can I cancel or change my order?
+You can cancel an order before it is dispatched, through your account or by emailing us. After dispatch, an order cannot be cancelled. In that case you can return it after delivery, following the return policy. We cannot change the items or the delivery address of an order after it has been placed.
 
----
+## 13. Warranty: is there a warranty?
+Clothes, bags, and home items have a 2-year warranty against manufacturing defects. Normal wear and tear is not covered. Creams have no warranty, but they always have at least 6 months before their expiry date at the time of delivery.
 
-## Payment
+## 14. Discount codes: how do they work?
+Only one discount code can be used per order. Codes cannot be combined with each other and are not valid on items already on sale. Our support team and chatbot cannot create or give out discount codes. Codes are only sent in our official newsletter emails.
 
-### 7. Which payment methods do you accept?
-Visa, Mastercard, PayPal, Apple Pay, and bank transfer.
+## 15. Ingredients and allergies: where can I find product ingredients?
+The full ingredient list is on each cream's product page. We cannot give medical or allergy advice. If you have allergies or skin conditions, please consult a doctor before using a product.
 
-We do **not** accept cash on delivery.
+## 16. Account: I forgot my password. What do I do?
+Click "Forgot password" on the login page and enter your email. We will send you a reset link that is valid for 1 hour.
 
-### 8. When will I be charged?
-Card, PayPal, and Apple Pay payments are charged when you place the order.
-
-For bank transfer, payment must arrive within **3 business days** of placing
-the order. If it does not, the order is cancelled automatically.
-
----
-
-## Returns and refunds
-
-### 9. How long do I have to return an item?
-You have **30 days** from the delivery date to return an item.
-
-### 10. What are the conditions for a return?
-The item must be unused, in its original packaging, and returned with your
-order number.
-
-These items **cannot** be returned:
-- Light bulbs that have been used.
-- Personalised or custom-cut items.
-- Items marked **Final Sale**.
-
-### 11. How do I return an item, and who pays for return shipping?
-Start the return on the My Orders page. We email you a prepaid return label.
-
-The return label costs **€5.95**. This amount is deducted from your refund.
-The return label is **free** if the item arrived damaged or faulty, or if we
-sent you the wrong item.
-
-### 12. When will I get my refund?
-We refund you within **5 business days** after we receive and inspect the
-returned item. The money goes back to your original payment method.
-Your bank may take up to 3 more business days to show it on your account.
-
----
-
-## Warranty and damaged items
-
-### 13. What warranty do your products have?
-All products have a **2-year** warranty from the delivery date.
-Lumen-brand LED lamps have a **3-year** warranty.
-
-The warranty covers manufacturing defects. It does **not** cover accidental
-damage, misuse, or normal wear and tear.
-
-To make a warranty claim, email customer support with your order number and
-a photo of the defect.
-
-### 14. What if my item arrives damaged?
-Report it within **48 hours** of delivery. Email customer support with your
-order number and photos of the item and the packaging. We will send a free
-replacement or give you a full refund, whichever you prefer.
-
----
-
-## Contact
-
-### 15. How can I contact customer support, and when are you available?
-- **Email:** support@lumenhome.example (we reply within 1 business day)
-- **Live chat:** on our website, during opening hours
-
-**Opening hours:**
-- Monday to Friday: 09:00 to 18:00
-- Saturday: 10:00 to 14:00
-- Sunday and public holidays: closed
+## 17. Contact: how can I reach customer support?
+Email: support@example.com
+Hours: Monday to Friday, 09:00 to 17:00 (CET). We reply within 1 business day. We do not offer phone support.

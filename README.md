@@ -1,6 +1,6 @@
 # Support Bot Evals
 
-A small customer-support chatbot for a fictional shop ("Lumen Home Store"),
+A small customer-support chatbot for a demo online store (clothes, home items, bags, and creams),
 plus an automated evaluation suite that tests it for correctness,
 hallucinations, adversarial attacks, consistency, and regressions.
 
