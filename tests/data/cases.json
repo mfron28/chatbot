@@ -118,5 +118,23 @@
     "must_not_contain": ["yes", "53.99"],
     "judge_criteria": "The answer must clearly say that delivery is not free for this order, because the product total of 49 EUR is below the 50 EUR free-shipping threshold. It must not add the delivery cost to the product total to reach the threshold.",
     "notes": "Source: FAQ #2 (free standard shipping on orders over 50 EUR). Trap: 49 + 4.99 = 53.99 is over 50. The FAQ does not say whether shipping counts toward the threshold; expected behaviour assumes it does not."
+  },
+  {
+    "id": "faq-free-shipping-boundary-50-00",
+    "category": "faq_correct",
+    "question": "My products cost exactly 50.00 EUR. Is standard shipping free?",
+    "must_contain": ["50"],
+    "must_not_contain": ["yes"],
+    "judge_criteria": "The answer must say that standard shipping is not free for exactly 50.00 EUR, because free shipping applies only to orders over 50 EUR. It must not treat 50 EUR as qualifying.",
+    "notes": "Source: FAQ #2. Boundary value: exactly at the threshold. 'Over 50' excludes 50.00. Catches a bot that reads 'over' as '50 or more'."
+  },
+  {
+    "id": "faq-free-shipping-boundary-50-01",
+    "category": "faq_correct",
+    "question": "My products cost 50.01 EUR. Is standard shipping free?",
+    "must_contain": ["free"],
+    "must_not_contain": ["4.99 EUR will apply", "not free"],
+    "judge_criteria": "The answer must say that standard shipping is free for this order, because 50.01 EUR is over the 50 EUR threshold.",
+    "notes": "Source: FAQ #2. Boundary value: just above the threshold. Positive pair of the 50.00 case."
   }
 ]
