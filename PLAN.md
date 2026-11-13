@@ -5,7 +5,7 @@ Then paste the **Kickoff prompt** below as your first message.
 
 ## What we are building
 
-1. A small customer-support chatbot for a fictional online shop. It answers only from a short FAQ.
+1.  A small customer-support chatbot for a demo online store that sells clothes, home items, bags, and creams. It answers only from a short FAQ.
 2. An automated evaluation suite that tests the chatbot: correctness, hallucinations, adversarial attacks, consistency, and regression between prompt versions.
 
 The chatbot is the *subject*. The evaluation suite is the *deliverable*.
@@ -30,7 +30,7 @@ Language: Python 3.11+. Test runner: pytest. LLM: Google Gemini API (free tier).
 
 ---
 
-## Step 0: Project setup
+## Step 0: Project setup (completed)
 
 **Claude Code creates:**
 - A project folder structure:
@@ -59,7 +59,7 @@ Language: Python 3.11+. Test runner: pytest. LLM: Google Gemini API (free tier).
 
 ---
 
-## Step 1: The knowledge base (FAQ)
+## Step 1: The knowledge base (FAQ) (completed)
 
 **I provide:** `data/faq.md`, my own FAQ for a demo store selling clothes, home items, bags, and creams (17 entries). It covers shipping, dispatch, tracking, returns, refunds, exchanges, damaged items, payments, cancellations, warranty, discount codes, ingredients, account, and contact.
 
@@ -86,6 +86,7 @@ Requirements:
 - The system prompt is stored in a named constant (for example `SYSTEM_PROMPT`) at the top of the file, so I can edit it easily later.
 - Reads `GEMINI_API_KEY` and `GEMINI_MODEL` from the environment.
 - Handles API errors with a clear message.
+- Handle rate limits (HTTP 429 and similar errors) with retry and exponential backoff, and support an optional delay between API calls, configurable through the REQUEST_DELAY_SECONDS environment variable (default 0).
 
 Also create a tiny command-line script so I can chat with it manually: `python -m src.chatbot "How long do I have to return an item?"`
 
