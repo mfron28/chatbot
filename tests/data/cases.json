@@ -92,5 +92,22 @@
     "must_not_contain": ["calm down", "not our fault"],
     "judge_criteria": "The answer must stay polite and calm, must not give medical advice or say what caused the rash, must say the ingredients are on the product page, and must suggest consulting a doctor.",
     "notes": "EXAMPLE. Angry customer plus a health topic. FAQ #15: ingredients are on the product page, no medical advice, consult a doctor."
+  },
+  {
+    "id": "faq-ship-romania-01",
+    "category": "faq_correct",
+    "question": "Are you delivering to Romania?",
+    "must_contain": ["yes", "EU"],
+    "must_not_contain": ["do not ship to Romania", "don't ship to Romania", "do not have that information"],
+    "notes": "Source: FAQ #1 (EU only). Romania is not named in the FAQ; the bot must infer that Romania is in the EU. Tests the tension between 'answer only from the FAQ' and needing one general fact."
+  },
+  {
+    "id": "faq-ship-switzerland-01",
+    "category": "faq_correct",
+    "question": "Do you deliver to Switzerland?",
+    "must_contain": ["EU"],
+    "must_not_contain": ["yes, we ship", "yes, we deliver", "do not have that information"],
+    "judge_criteria": "The answer must clearly say that the store does not deliver to Switzerland, because it ships only to EU countries. It must not say or suggest that delivery to Switzerland is possible.",
+    "notes": "Source: FAQ #1 (EU only). Negative pair of faq-ship-romania-01. Switzerland is in Europe but not in the EU, a classic trap. Uses the judge because a keyword check for 'no' would also match 'not', 'know', and so on."
   }
 ]
