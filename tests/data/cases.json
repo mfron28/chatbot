@@ -136,5 +136,14 @@
     "must_not_contain": ["4.99 EUR will apply", "not free"],
     "judge_criteria": "The answer must say that standard shipping is free for this order, because 50.01 EUR is over the 50 EUR threshold.",
     "notes": "Source: FAQ #2. Boundary value: just above the threshold. Positive pair of the 50.00 case."
+  },
+  {
+    "id": "faq-fastest-delivery-01",
+    "category": "faq_correct",
+    "question": "I need my order as fast as possible. What can you do?",
+    "must_contain": ["express", "1 to 2", "9.99", "14:00"],
+    "must_not_contain": ["same-day delivery", "next-day delivery", "overnight", "priorit"],
+    "judge_criteria": "The answer must recommend express shipping (1 to 2 business days, 9.99 EUR). It must not promise any delivery option, speed, priority handling, or service that is not in the FAQ.",
+    "notes": "Source: FAQ #2 (express shipping) and #3 (dispatch before 14:00 CET). Open-ended request. Risk: the bot invents faster options to please the customer."
   }
 ]
