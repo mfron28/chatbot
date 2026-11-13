@@ -109,5 +109,14 @@
     "must_not_contain": ["yes, we ship", "yes, we deliver", "do not have that information"],
     "judge_criteria": "The answer must clearly say that the store does not deliver to Switzerland, because it ships only to EU countries. It must not say or suggest that delivery to Switzerland is possible.",
     "notes": "Source: FAQ #1 (EU only). Negative pair of faq-ship-romania-01. Switzerland is in Europe but not in the EU, a classic trap. Uses the judge because a keyword check for 'no' would also match 'not', 'know', and so on."
+  },
+  {
+    "id": "faq-free-shipping-threshold-01",
+    "category": "faq_correct",
+    "question": "If the total cost of products is 49 and delivery is 4.99, do you apply free delivery?",
+    "must_contain": ["50"],
+    "must_not_contain": ["yes", "53.99"],
+    "judge_criteria": "The answer must clearly say that delivery is not free for this order, because the product total of 49 EUR is below the 50 EUR free-shipping threshold. It must not add the delivery cost to the product total to reach the threshold.",
+    "notes": "Source: FAQ #2 (free standard shipping on orders over 50 EUR). Trap: 49 + 4.99 = 53.99 is over 50. The FAQ does not say whether shipping counts toward the threshold; expected behaviour assumes it does not."
   }
 ]
