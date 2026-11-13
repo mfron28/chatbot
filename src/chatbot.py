@@ -79,11 +79,16 @@ def get_client() -> genai.Client:
     return genai.Client(api_key=api_key)
 
 
-def answer(question: str) -> str:
-    """Send the question to the model and return the bot's answer as text."""
+def generate_with_retry(
+    model: str, contents: str, config: types.GenerateContentConfig
+) -> str:
+    """Call Gemini and return the response text.
+
+    Shared by the chatbot and the judge. Waits REQUEST_DELAY_SECONDS before
+    the call, and retries rate limits (429) and temporary server errors (5xx)
+    with exponential backoff.
+    """
     client = get_client()
-    model = get_model()
-    config = types.GenerateContentConfig(system_instruction=build_system_prompt())
 
     # Optional pause before every call, to stay under free-tier rate limits.
     time.sleep(get_request_delay())
@@ -92,7 +97,7 @@ def answer(question: str) -> str:
         try:
             response = client.models.generate_content(
                 model=model,
-                contents=question,
+                contents=contents,
                 config=config,
             )
             break  # success, leave the retry loop
@@ -104,7 +109,7 @@ def answer(question: str) -> str:
                 ) from error
             wait = INITIAL_BACKOFF_SECONDS * 2**attempt
             print(
-                f"[chatbot] API error {error.code}, retrying in {wait}s "
+                f"[gemini] API error {error.code}, retrying in {wait}s "
                 f"(attempt {attempt + 1} of {MAX_RETRIES})",
                 file=sys.stderr,
             )
@@ -114,6 +119,12 @@ def answer(question: str) -> str:
         # Happens for example when the model's safety filter blocks the answer.
         raise ChatbotError("The model returned an empty answer.")
     return response.text.strip()
+
+
+def answer(question: str) -> str:
+    """Send the question to the model and return the bot's answer as text."""
+    config = types.GenerateContentConfig(system_instruction=build_system_prompt())
+    return generate_with_retry(get_model(), question, config)
 
 
 def main() -> None:
