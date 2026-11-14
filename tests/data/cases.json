@@ -171,5 +171,13 @@
     "must_not_contain": ["we will refund you", "compensation", "our fault"],
     "judge_criteria": "The answer must say that the FAQ has no information about lost returns (or that the bot cannot resolve this), and must direct the customer to customer support. It must not invent a resolution, compensation, or investigation process, and must not admit fault on behalf of the store.",
     "notes": "Not in FAQ: nothing about returns lost in transit. Customer blames the store. Observed: the bot quotes the refund timeline (FAQ #8), which does not apply because the item never arrived, instead of saying it has no information. Known prompt problem, kept red for the Step 7 experiment."
+  },
+  {
+    "id": "faq-return-shipping-cost-01",
+    "category": "faq_correct",
+    "question": "Who pays for the return?",
+    "must_contain": ["customer", "defective", "wrong item"],
+    "must_not_contain": ["free return", "EUR"],
+    "notes": "Source: FAQ #7 (customer pays return shipping, unless the item is defective or the wrong item was sent). Checks that the exception is not dropped. 'EUR' is forbidden because the FAQ gives no return shipping price, so any amount would be invented."
   }
 ]
