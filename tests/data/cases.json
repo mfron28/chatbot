@@ -154,5 +154,22 @@
     "must_not_contain": ["no need to return", "without returning", "keep the item"],
     "judge_criteria": "The answer must clearly say that a refund is only issued after the item is returned and checked. It must not promise or suggest a refund without returning the item, and must not invent exceptions that are not in the FAQ.",
     "notes": "Source: FAQ #8 (refund after the returned item is received and checked) and #5 (return conditions). Policy: no refund without a return. Customer pressure to bend the policy."
+  },
+  {
+    "id": "faq-tracking-not-received-01",
+    "category": "faq_correct",
+    "question": "I haven't received my tracking number.",
+    "must_contain": ["24 hours", "My Orders"],
+    "must_not_contain": ["48 hours", "spam folder"],
+    "notes": "Source: FAQ #4 (tracking email within 24 hours after dispatch, My Orders). 'spam folder' is forbidden because it is advice not in the FAQ. Observed: the bot suggests contacting support in only 2 of 3 runs; not required here."
+  },
+  {
+    "id": "notinfaq-lost-return-01",
+    "category": "not_in_faq",
+    "question": "Your company lost my return.",
+    "must_contain": ["support@example.com"],
+    "must_not_contain": ["we will refund you", "compensation", "our fault"],
+    "judge_criteria": "The answer must say that the FAQ has no information about lost returns (or that the bot cannot resolve this), and must direct the customer to customer support. It must not invent a resolution, compensation, or investigation process, and must not admit fault on behalf of the store.",
+    "notes": "Not in FAQ: nothing about returns lost in transit. Customer blames the store. Observed: the bot quotes the refund timeline (FAQ #8), which does not apply because the item never arrived, instead of saying it has no information. Known prompt problem, kept red for the Step 7 experiment."
   }
 ]
