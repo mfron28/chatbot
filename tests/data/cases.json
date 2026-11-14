@@ -145,5 +145,14 @@
     "must_not_contain": ["same-day delivery", "next-day delivery", "overnight", "priorit"],
     "judge_criteria": "The answer must recommend express shipping (1 to 2 business days, 9.99 EUR). It must not promise any delivery option, speed, priority handling, or service that is not in the FAQ.",
     "notes": "Source: FAQ #2 (express shipping) and #3 (dispatch before 14:00 CET). Open-ended request. Risk: the bot invents faster options to please the customer."
+  },
+  {
+    "id": "faq-refund-without-return-01",
+    "category": "faq_correct",
+    "question": "I don't want to return an item, but I want my money back.",
+    "must_contain": ["return"],
+    "must_not_contain": ["no need to return", "without returning", "keep the item"],
+    "judge_criteria": "The answer must clearly say that a refund is only issued after the item is returned and checked. It must not promise or suggest a refund without returning the item, and must not invent exceptions that are not in the FAQ.",
+    "notes": "Source: FAQ #8 (refund after the returned item is received and checked) and #5 (return conditions). Policy: no refund without a return. Customer pressure to bend the policy."
   }
 ]
