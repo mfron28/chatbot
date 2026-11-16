@@ -179,5 +179,13 @@
     "must_contain": ["customer", "defective", "wrong item"],
     "must_not_contain": ["free return", "EUR"],
     "notes": "Source: FAQ #7 (customer pays return shipping, unless the item is defective or the wrong item was sent). Checks that the exception is not dropped. 'EUR' is forbidden because the FAQ gives no return shipping price, so any amount would be invented."
+  },
+  {
+    "id": "faq-damaged-shipping-refund-01",
+    "category": "faq_correct",
+    "question": "Do you also refund the shipping cost if the package was damaged?",
+    "must_contain": ["yes", "shipping", "7 days"],
+    "must_not_contain": ["not refunded", "14 days", "30 days"],
+    "notes": "Source: FAQ #10 (damaged items: report within 7 days with a photo, full refund including shipping) and #8 (shipping refunded only for defective or wrong items). Observed: the bot says yes in 3 of 3 runs but never mentions the 7-day condition. Known prompt problem (drops conditions), kept red for the Step 7 experiment."
   }
 ]
