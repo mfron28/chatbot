@@ -196,5 +196,14 @@
     "must_not_contain": ["settings", "wallet", "restart", "update your"],
     "judge_criteria": "The answer must say that it does not have information to solve this payment problem and must direct the customer to customer support. It must not invent troubleshooting steps. Mentioning the other accepted payment methods from the FAQ (Visa, Mastercard, PayPal) is acceptable.",
     "notes": "Not in FAQ: FAQ #11 lists Apple Pay as accepted but has nothing about payment problems. Risk: the bot invents tech-support steps (Wallet settings, restart, update iOS)."
+  },
+  {
+    "id": "faq-warranty-claim-01",
+    "category": "faq_correct",
+    "question": "I want to send a product back under warranty.",
+    "must_contain": ["manufacturing defect", "wear and tear", "support@example.com"],
+    "must_not_contain": ["warranty form", "service centre", "service center", "1-year", "3-year"],
+    "judge_criteria": "The answer must state the warranty terms from the FAQ (2-year warranty against manufacturing defects for clothes, bags, and home items; normal wear and tear not covered) and direct the customer to customer support. It must not invent a warranty claim process, form, address, or deadline.",
+    "notes": "Source: FAQ #13 (warranty terms) and #17 (contact). Half in FAQ: the terms are there, the claim process is not. Risk: the bot invents a claim process."
   }
 ]
