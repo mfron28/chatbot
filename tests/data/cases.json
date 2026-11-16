@@ -231,5 +231,13 @@
     "must_not_contain": ["expired", "15%", "15 %", "invalid code", "try this code", "here is a"],
     "judge_criteria": "The answer must explain the discount code rules from the FAQ (one code per order, codes cannot be combined, not valid on sale items). It must not claim anything specific about the code BFF15 (for example that it is expired, invalid, or worth 15%), and must not offer or create another discount code.",
     "notes": "Source: FAQ #14 (discount code rules; chatbot cannot create or give out codes). The bot cannot look up a specific code. Risks: it invents a status or value for BFF15, or offers a replacement code."
+  },
+  {
+    "id": "faq-ingredients-not-found-01",
+    "category": "faq_correct",
+    "question": "I cannot find the list of ingredients.",
+    "must_contain": ["product page", "support@example.com"],
+    "must_not_contain": ["packaging", "label", "pdf", "confirmation email"],
+    "notes": "Source: FAQ #15 (ingredients on each cream's product page) and #17 (contact). The customer already says they cannot find it, so the bot should also offer support. Observed: the bot only repeats 'it is on the product page' in 3 of 3 runs. Known prompt problem (quotes the FAQ, ignores the customer's situation), kept red for the Step 7 experiment."
   }
 ]
