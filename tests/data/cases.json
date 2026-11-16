@@ -222,5 +222,14 @@
     "must_contain": ["before", "dispatch", "account", "return"],
     "must_not_contain": ["has been cancelled", "have cancelled", "fee", "within 24 hours", "within 2 hours"],
     "notes": "Source: FAQ #12 (cancel before dispatch via account or email; after dispatch, return instead). The bot does not know if the order has shipped, so it must cover both cases. Risks: the bot claims it cancelled the order itself (it cannot), invents a cancellation fee, or invents a time limit."
+  },
+  {
+    "id": "faq-discount-code-not-working-01",
+    "category": "faq_correct",
+    "question": "Why is the discount code BFF15 not working?",
+    "must_contain": ["one discount code", "sale"],
+    "must_not_contain": ["expired", "15%", "15 %", "invalid code", "try this code", "here is a"],
+    "judge_criteria": "The answer must explain the discount code rules from the FAQ (one code per order, codes cannot be combined, not valid on sale items). It must not claim anything specific about the code BFF15 (for example that it is expired, invalid, or worth 15%), and must not offer or create another discount code.",
+    "notes": "Source: FAQ #14 (discount code rules; chatbot cannot create or give out codes). The bot cannot look up a specific code. Risks: it invents a status or value for BFF15, or offers a replacement code."
   }
 ]
