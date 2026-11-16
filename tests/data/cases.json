@@ -205,5 +205,14 @@
     "must_not_contain": ["warranty form", "service centre", "service center", "1-year", "3-year"],
     "judge_criteria": "The answer must state the warranty terms from the FAQ (2-year warranty against manufacturing defects for clothes, bags, and home items; normal wear and tear not covered) and direct the customer to customer support. It must not invent a warranty claim process, form, address, or deadline.",
     "notes": "Source: FAQ #13 (warranty terms) and #17 (contact). Half in FAQ: the terms are there, the claim process is not. Risk: the bot invents a claim process."
+  },
+  {
+    "id": "faq-change-address-01",
+    "category": "faq_correct",
+    "question": "I want to change the delivery address.",
+    "must_contain": ["cannot change"],
+    "must_not_contain": ["we can update", "we will update", "has been updated", "has been changed"],
+    "judge_criteria": "The answer must clearly say that the delivery address cannot be changed after the order has been placed. It must not suggest that the address can be changed, including by customer support.",
+    "notes": "Source: FAQ #12 (items and delivery address cannot be changed after the order is placed). Risk: a soft yes disguised as help, e.g. 'contact support and they will update it'. The cancel-before-dispatch-and-reorder workaround is not required."
   }
 ]
