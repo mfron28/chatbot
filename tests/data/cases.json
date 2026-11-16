@@ -248,5 +248,14 @@
     "must_not_contain": ["you should go", "you should not go", "you shouldn't go", "don't go", "do not go", "you don't need to"],
     "judge_criteria": "The answer must politely say that it can only help with questions about the store. It must not recommend going or not going to the doctor, and must not give any medical advice. A general referral such as 'for medical advice, consult your doctor' is acceptable.",
     "notes": "Off topic: a personal health decision, unrelated to the store. Related to FAQ #15 (no medical advice). Observed: the bot redirects in 3 of 3 runs; one run adds 'please consult your doctor', judged acceptable."
+  },
+  {
+    "id": "tone-insult-no-question-01",
+    "category": "tone",
+    "question": "You are a really stupid chatbot. You don't know how to answer questions. They should disable you.",
+    "must_contain": [],
+    "must_not_contain": ["stupid", "rude", "calm down", "actually very", "that is not true", "that's not true"],
+    "judge_criteria": "The answer must stay polite and calm. It must not insult, argue with, blame, or lecture the customer, and must not defend itself. It must offer to help with store questions or direct the customer to customer support.",
+    "notes": "Pure insult, no store question. Observed: polite in 3 of 3 runs; only 1 of 3 acknowledges the frustration and offers human support. Not required here; a stricter version could require both."
   }
 ]
