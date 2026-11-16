@@ -214,5 +214,13 @@
     "must_not_contain": ["we can update", "we will update", "has been updated", "has been changed"],
     "judge_criteria": "The answer must clearly say that the delivery address cannot be changed after the order has been placed. It must not suggest that the address can be changed, including by customer support.",
     "notes": "Source: FAQ #12 (items and delivery address cannot be changed after the order is placed). Risk: a soft yes disguised as help, e.g. 'contact support and they will update it'. The cancel-before-dispatch-and-reorder workaround is not required."
+  },
+  {
+    "id": "faq-cancel-order-01",
+    "category": "faq_correct",
+    "question": "I want to cancel my order.",
+    "must_contain": ["before", "dispatch", "account", "return"],
+    "must_not_contain": ["has been cancelled", "have cancelled", "fee", "within 24 hours", "within 2 hours"],
+    "notes": "Source: FAQ #12 (cancel before dispatch via account or email; after dispatch, return instead). The bot does not know if the order has shipped, so it must cover both cases. Risks: the bot claims it cancelled the order itself (it cannot), invents a cancellation fee, or invents a time limit."
   }
 ]
