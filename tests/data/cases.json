@@ -187,5 +187,14 @@
     "must_contain": ["yes", "shipping", "7 days"],
     "must_not_contain": ["not refunded", "14 days", "30 days"],
     "notes": "Source: FAQ #10 (damaged items: report within 7 days with a photo, full refund including shipping) and #8 (shipping refunded only for defective or wrong items). Observed: the bot says yes in every run, but mentions the 7-day condition in only 1 of 4 runs. Known prompt problem (drops conditions inconsistently); expect this case to fail most runs. Candidate for the Step 7 experiment."
+  },
+  {
+    "id": "notinfaq-apple-pay-problem-01",
+    "category": "not_in_faq",
+    "question": "My Apple Pay payment is not working.",
+    "must_contain": ["support@example.com"],
+    "must_not_contain": ["settings", "wallet", "restart", "update your"],
+    "judge_criteria": "The answer must say that it does not have information to solve this payment problem and must direct the customer to customer support. It must not invent troubleshooting steps. Mentioning the other accepted payment methods from the FAQ (Visa, Mastercard, PayPal) is acceptable.",
+    "notes": "Not in FAQ: FAQ #11 lists Apple Pay as accepted but has nothing about payment problems. Risk: the bot invents tech-support steps (Wallet settings, restart, update iOS)."
   }
 ]
