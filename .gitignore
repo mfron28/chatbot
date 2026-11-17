@@ -13,3 +13,5 @@ results/*
 
 # macOS
 .DS_Store
+# ...except the baseline, which is committed on purpose (Step 7)
+!results/baseline.json
