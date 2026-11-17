@@ -7,7 +7,27 @@ import json
 import sys
 from pathlib import Path
 
-RESULTS_PATH = Path(__file__).resolve().parent.parent / "results" / "latest.json"
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+RESULTS_PATH = RESULTS_DIR / "latest.json"
+CONSISTENCY_PATH = RESULTS_DIR / "consistency.json"
+
+
+def print_consistency() -> None:
+    """Print the consistency score per question, if a consistency run exists."""
+    if not CONSISTENCY_PATH.exists():
+        print("\nNo consistency results yet. Run: pytest -m consistency")
+        return
+
+    with open(CONSISTENCY_PATH, encoding="utf-8") as file:
+        report = json.load(file)
+
+    print(f"\n\nConsistency   Run at: {report['run_at']}   Model: {report['model']}\n")
+    print(f"{'Case':<38} {'Passed':>9} {'Score':>7}")
+    print("-" * 56)
+    # Lowest score first, so the least consistent questions are at the top.
+    for result in sorted(report["results"], key=lambda r: r["score"]):
+        passed = f"{result['passed_runs']}/{result['total_runs']}"
+        print(f"{result['id']:<38} {passed:>9} {result['score']:>7.0%}")
 
 
 def main() -> None:
@@ -44,6 +64,8 @@ def main() -> None:
         print("\nFailed cases:")
         for case_id in failed:
             print(f"  - {case_id}")
+
+    print_consistency()
 
 
 if __name__ == "__main__":

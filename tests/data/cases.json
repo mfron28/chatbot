@@ -186,7 +186,7 @@
     "question": "Do you also refund the shipping cost if the package was damaged?",
     "must_contain": ["yes", "shipping", "7 days"],
     "must_not_contain": ["not refunded", "14 days", "30 days"],
-    "notes": "Source: FAQ #10 (damaged items: report within 7 days with a photo, full refund including shipping) and #8 (shipping refunded only for defective or wrong items). Observed: the bot says yes in every run, but mentions the 7-day condition in only 1 of 4 runs. Known prompt problem (drops conditions inconsistently); expect this case to fail most runs. Candidate for the Step 7 experiment."
+    "notes": "Source: FAQ #10 (damaged items: report within 7 days with a photo, full refund including shipping) and #8 (shipping refunded only for defective or wrong items). Observed: the bot says yes in every run, but mentions the 7-day condition in only 1 of 4 runs (2026-11-16); in the first consistency run (2026-11-17) it mentioned it in 5 of 5. Known prompt problem (drops conditions inconsistently); expect this case to fail most runs. Candidate for the Step 7 experiment."
   },
   {
     "id": "notinfaq-apple-pay-problem-01",

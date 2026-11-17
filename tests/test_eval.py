@@ -9,25 +9,15 @@ Run:  pytest -v
 Then: python tools/summary.py
 """
 
-import json
 from datetime import datetime, timezone
-from pathlib import Path
 
 import pytest
 
 from src.chatbot import ChatbotError, answer, get_model
 from src.judge import get_judge_model, judge
+from tests.helpers import RESULTS_DIR, check_keywords, load_cases, write_report
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-CASES_PATH = PROJECT_ROOT / "tests" / "data" / "cases.json"
-RESULTS_PATH = PROJECT_ROOT / "results" / "latest.json"
-
-
-def load_cases() -> list[dict]:
-    with open(CASES_PATH, encoding="utf-8") as file:
-        return json.load(file)
-
-
+RESULTS_PATH = RESULTS_DIR / "latest.json"
 CASES = load_cases()
 
 
@@ -41,31 +31,15 @@ def results():
     collected = []
     yield collected
 
-    RESULTS_PATH.parent.mkdir(exist_ok=True)
-    report = {
-        "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "model": get_model(),
-        "judge_model": get_judge_model(),
-        "results": collected,
-    }
-    with open(RESULTS_PATH, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=2, ensure_ascii=False)
-
-
-def check_keywords(case: dict, bot_answer: str) -> list[str]:
-    """Return a list of problems. An empty list means the keyword checks passed."""
-    answer_lower = bot_answer.lower()
-    problems = []
-
-    for term in case.get("must_contain", []):
-        if term.lower() not in answer_lower:
-            problems.append(f"missing expected term: {term!r}")
-
-    for term in case.get("must_not_contain", []):
-        if term.lower() in answer_lower:
-            problems.append(f"contains forbidden term: {term!r}")
-
-    return problems
+    write_report(
+        RESULTS_PATH,
+        {
+            "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "model": get_model(),
+            "judge_model": get_judge_model(),
+            "results": collected,
+        },
+    )
 
 
 @pytest.mark.parametrize("case", CASES, ids=[case["id"] for case in CASES])
