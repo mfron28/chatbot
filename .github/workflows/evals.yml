@@ -1,0 +1,97 @@
+# Runs the chatbot eval suite on GitHub Actions.
+#
+# Gate: tools/compare.py decides whether the run is green or red.
+# A single flaky case failing does not fail the run; a pass-rate drop
+# bigger than the threshold (5 points) against results/baseline.json does.
+
+name: evals
+
+on:
+  # Manual run: Actions tab -> evals -> "Run workflow".
+  workflow_dispatch:
+  # Pull requests, but only when something that changes the bot's
+  # behaviour or the tests changes (saves free-tier API calls).
+  pull_request:
+    paths:
+      - "src/**"
+      - "data/**"
+      - "tests/**"
+      - "tools/**"
+      - "requirements.txt"
+      - "pytest.ini"
+      - ".github/workflows/evals.yml"
+
+# Least privilege: the job only needs to read the code.
+permissions:
+  contents: read
+
+# If a new commit is pushed to the same PR, cancel the older run.
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # Pause between API calls to stay under free-tier rate limits.
+      REQUEST_DELAY_SECONDS: "2"
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check that the API key secret is set
+        id: key_check
+        shell: bash
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY secret is missing. Add it in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Run the eval suite
+        # Keep going even if some cases fail; compare.py is the gate.
+        continue-on-error: true
+        shell: bash
+        run: pytest -q
+
+      - name: Upload results
+        if: ${{ !cancelled() && steps.key_check.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: results/latest.json
+          if-no-files-found: warn
+
+      - name: Summary and regression check
+        if: ${{ !cancelled() && steps.key_check.outcome == 'success' }}
+        shell: bash
+        run: |
+          {
+            echo '## Eval summary'
+            echo '```'
+            python tools/summary.py
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo '## Comparison with baseline'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python tools/compare.py | tee -a "$GITHUB_STEP_SUMMARY"
+          status=${PIPESTATUS[0]}
+          set -e
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
