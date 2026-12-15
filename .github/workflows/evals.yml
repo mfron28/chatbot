@@ -7,7 +7,7 @@
 name: evals
 
 on:
-  # Manual run: Actions tab -> evals -> "Run workflow".
+  # Manual run: Actions tab -> evals (left menu) -> "Run workflow" button.
   workflow_dispatch:
   # Pull requests, but only when something that changes the bot's
   # behaviour or the tests changes (saves free-tier API calls).
